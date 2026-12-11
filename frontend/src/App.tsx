@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { Activity, ArrowDownRight, ArrowUpRight, Bell, Boxes, ChartNoAxesCombined, CircleHelp, ExternalLink, Filter, LayoutDashboard, Lightbulb, Package, Plus, Search, Settings2, ShoppingBag, Sparkles, Wallet, X } from "lucide-react";
 
 type Product = { id: string; name: string; category: string; purchase_price: number; target_price: number; estimated_costs: number; score: number; source: string; };
@@ -23,7 +23,7 @@ function App() {
     p.name.toLowerCase().includes(query.toLowerCase())
   ), [products, category, query]);
 
-  const addProduct = (e: React.FormEvent) => {
+  const addProduct = (e: FormEvent) => {
     e.preventDefault();
     const purchase = Number(form.purchase), selling = Number(form.selling), costs = Number(form.costs);
     if (!form.name.trim() || purchase < 0 || selling < 0 || costs < 0) return;
